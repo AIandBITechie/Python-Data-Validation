@@ -1,0 +1,121 @@
+[
+  {
+    "record_number": 1,
+    "raw": {
+      "order_id": "1001",
+      "order_date": "2026-12-01",
+      "status": "Completed",
+      "amount_usd": "100.50",
+      "currency": "USD"
+    },
+    "reasons": [
+      {
+        "check": "duplicate_ids",
+        "field": "order_id",
+        "message": "Repeated ID: review every occurrence; do not keep an arbitrary row"
+      }
+    ]
+  },
+  {
+    "record_number": 4,
+    "raw": {
+      "order_id": "1001",
+      "order_date": "2026-12-01",
+      "status": "Completed",
+      "amount_usd": "100.50",
+      "currency": "USD"
+    },
+    "reasons": [
+      {
+        "check": "duplicate_ids",
+        "field": "order_id",
+        "message": "Repeated ID: review every occurrence; do not keep an arbitrary row"
+      }
+    ]
+  },
+  {
+    "record_number": 5,
+    "raw": {
+      "order_id": "1004",
+      "order_date": "2026-12-03",
+      "status": "Completed",
+      "amount_usd": "   ",
+      "currency": "USD"
+    },
+    "reasons": [
+      {
+        "check": "missing_values",
+        "field": "amount_usd",
+        "message": "Required value is blank"
+      }
+    ]
+  },
+  {
+    "record_number": 6,
+    "raw": {
+      "order_id": "   ",
+      "order_date": "2026-12-03",
+      "status": "Completed",
+      "amount_usd": "40.00",
+      "currency": "USD"
+    },
+    "reasons": [
+      {
+        "check": "missing_values",
+        "field": "order_id",
+        "message": "Required value is blank"
+      }
+    ]
+  },
+  {
+    "record_number": 7,
+    "raw": {
+      "order_id": "1006",
+      "order_date": "2026-12-04",
+      "status": "Completed",
+      "amount_usd": "NaN",
+      "currency": "USD"
+    },
+    "reasons": [
+      {
+        "check": "business_rules",
+        "field": "amount_usd",
+        "message": "Expected a finite amount with up to 9 integer digits and 2 decimals"
+      }
+    ]
+  },
+  {
+    "record_number": 8,
+    "raw": {
+      "order_id": "1007",
+      "order_date": "2026-12-32",
+      "status": "Refunded",
+      "amount_usd": "-20.00",
+      "currency": "USD"
+    },
+    "reasons": [
+      {
+        "check": "business_rules",
+        "field": "order_date",
+        "message": "Expected a real YYYY-MM-DD date within the control period"
+      }
+    ]
+  },
+  {
+    "record_number": 9,
+    "raw": {
+      "order_id": "1008",
+      "order_date": "2026-12-05",
+      "status": "Finished",
+      "amount_usd": "60.00",
+      "currency": "USD"
+    },
+    "reasons": [
+      {
+        "check": "business_rules",
+        "field": "status",
+        "message": "Allowed: completed, pending, refunded"
+      }
+    ]
+  }
+]

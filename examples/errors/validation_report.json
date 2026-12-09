@@ -1,0 +1,170 @@
+{
+  "input_file": "orders_with_errors.csv",
+  "checks": {
+    "required_columns": "PASS",
+    "missing_values": "FAIL",
+    "duplicate_ids": "FAIL",
+    "business_rules": "FAIL",
+    "reconciliation": "FAIL"
+  },
+  "ready_for_reporting": false,
+  "schema_errors": [],
+  "exceptions": [
+    {
+      "record_number": 1,
+      "raw": {
+        "order_id": "1001",
+        "order_date": "2026-12-01",
+        "status": "Completed",
+        "amount_usd": "100.50",
+        "currency": "USD"
+      },
+      "reasons": [
+        {
+          "check": "duplicate_ids",
+          "field": "order_id",
+          "message": "Repeated ID: review every occurrence; do not keep an arbitrary row"
+        }
+      ]
+    },
+    {
+      "record_number": 4,
+      "raw": {
+        "order_id": "1001",
+        "order_date": "2026-12-01",
+        "status": "Completed",
+        "amount_usd": "100.50",
+        "currency": "USD"
+      },
+      "reasons": [
+        {
+          "check": "duplicate_ids",
+          "field": "order_id",
+          "message": "Repeated ID: review every occurrence; do not keep an arbitrary row"
+        }
+      ]
+    },
+    {
+      "record_number": 5,
+      "raw": {
+        "order_id": "1004",
+        "order_date": "2026-12-03",
+        "status": "Completed",
+        "amount_usd": "   ",
+        "currency": "USD"
+      },
+      "reasons": [
+        {
+          "check": "missing_values",
+          "field": "amount_usd",
+          "message": "Required value is blank"
+        }
+      ]
+    },
+    {
+      "record_number": 6,
+      "raw": {
+        "order_id": "   ",
+        "order_date": "2026-12-03",
+        "status": "Completed",
+        "amount_usd": "40.00",
+        "currency": "USD"
+      },
+      "reasons": [
+        {
+          "check": "missing_values",
+          "field": "order_id",
+          "message": "Required value is blank"
+        }
+      ]
+    },
+    {
+      "record_number": 7,
+      "raw": {
+        "order_id": "1006",
+        "order_date": "2026-12-04",
+        "status": "Completed",
+        "amount_usd": "NaN",
+        "currency": "USD"
+      },
+      "reasons": [
+        {
+          "check": "business_rules",
+          "field": "amount_usd",
+          "message": "Expected a finite amount with up to 9 integer digits and 2 decimals"
+        }
+      ]
+    },
+    {
+      "record_number": 8,
+      "raw": {
+        "order_id": "1007",
+        "order_date": "2026-12-32",
+        "status": "Refunded",
+        "amount_usd": "-20.00",
+        "currency": "USD"
+      },
+      "reasons": [
+        {
+          "check": "business_rules",
+          "field": "order_date",
+          "message": "Expected a real YYYY-MM-DD date within the control period"
+        }
+      ]
+    },
+    {
+      "record_number": 9,
+      "raw": {
+        "order_id": "1008",
+        "order_date": "2026-12-05",
+        "status": "Finished",
+        "amount_usd": "60.00",
+        "currency": "USD"
+      },
+      "reasons": [
+        {
+          "check": "business_rules",
+          "field": "status",
+          "message": "Allowed: completed, pending, refunded"
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "source": "Fictional independent order-system control report; manually authored teaching fixture",
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-05",
+    "currency": "USD",
+    "expected_order_count": 8,
+    "expected_completed_count": 6,
+    "expected_completed_amount_usd": "555.50"
+  },
+  "input_records": 9,
+  "reconciliation": [
+    {
+      "metric": "order_count",
+      "expected": 8,
+      "actual": 2,
+      "matches": false
+    },
+    {
+      "metric": "completed_count",
+      "expected": 6,
+      "actual": 1,
+      "matches": false
+    },
+    {
+      "metric": "completed_amount_usd",
+      "expected": "555.50",
+      "actual": "250.00",
+      "matches": false
+    }
+  ],
+  "accepted_records": 2,
+  "rejected_records": 7,
+  "candidate_metrics": {
+    "order_count": 2,
+    "completed_count": 1,
+    "completed_amount_usd": "250.00"
+  }
+}

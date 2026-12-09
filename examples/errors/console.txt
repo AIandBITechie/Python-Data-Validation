@@ -1,0 +1,11 @@
+required_columns: PASS
+missing_values: FAIL
+duplicate_ids: FAIL
+business_rules: FAIL
+reconciliation: FAIL
+Records: 9 input / 2 accepted / 7 rejected
+order_count: expected 8, actual 2
+completed_count: expected 6, actual 1
+completed_amount_usd: expected 555.50, actual 250.00
+Result: FAIL — review exceptions; no validated CSV created
+Reports: reports/run-<unique-id>

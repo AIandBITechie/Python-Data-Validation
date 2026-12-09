@@ -1,0 +1,9 @@
+{
+  "source": "Fictional independent order-system control report; manually authored teaching fixture",
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-05",
+  "currency": "USD",
+  "expected_order_count": 8,
+  "expected_completed_count": 6,
+  "expected_completed_amount_usd": "555.50"
+}

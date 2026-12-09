@@ -1,0 +1,25 @@
+{
+  "input_file": "orders_missing_column.csv",
+  "checks": {
+    "required_columns": "FAIL",
+    "missing_values": "NOT_RUN",
+    "duplicate_ids": "NOT_RUN",
+    "business_rules": "NOT_RUN",
+    "reconciliation": "NOT_RUN"
+  },
+  "ready_for_reporting": false,
+  "schema_errors": [
+    "Missing required columns: amount_usd"
+  ],
+  "exceptions": [],
+  "controls": {
+    "source": "Fictional independent order-system control report; manually authored teaching fixture",
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-05",
+    "currency": "USD",
+    "expected_order_count": 8,
+    "expected_completed_count": 6,
+    "expected_completed_amount_usd": "555.50"
+  },
+  "input_records": 1
+}

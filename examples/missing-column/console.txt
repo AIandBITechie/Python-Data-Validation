@@ -1,0 +1,8 @@
+required_columns: FAIL
+missing_values: NOT_RUN
+duplicate_ids: NOT_RUN
+business_rules: NOT_RUN
+reconciliation: NOT_RUN
+  Missing required columns: amount_usd
+Result: FAIL — review exceptions; no validated CSV created
+Reports: reports/run-<unique-id>

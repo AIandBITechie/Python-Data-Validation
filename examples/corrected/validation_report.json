@@ -1,0 +1,50 @@
+{
+  "input_file": "orders_corrected.csv",
+  "checks": {
+    "required_columns": "PASS",
+    "missing_values": "PASS",
+    "duplicate_ids": "PASS",
+    "business_rules": "PASS",
+    "reconciliation": "PASS"
+  },
+  "ready_for_reporting": true,
+  "schema_errors": [],
+  "exceptions": [],
+  "controls": {
+    "source": "Fictional independent order-system control report; manually authored teaching fixture",
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-05",
+    "currency": "USD",
+    "expected_order_count": 8,
+    "expected_completed_count": 6,
+    "expected_completed_amount_usd": "555.50"
+  },
+  "input_records": 8,
+  "reconciliation": [
+    {
+      "metric": "order_count",
+      "expected": 8,
+      "actual": 8,
+      "matches": true
+    },
+    {
+      "metric": "completed_count",
+      "expected": 6,
+      "actual": 6,
+      "matches": true
+    },
+    {
+      "metric": "completed_amount_usd",
+      "expected": "555.50",
+      "actual": "555.50",
+      "matches": true
+    }
+  ],
+  "accepted_records": 8,
+  "rejected_records": 0,
+  "candidate_metrics": {
+    "order_count": 8,
+    "completed_count": 6,
+    "completed_amount_usd": "555.50"
+  }
+}

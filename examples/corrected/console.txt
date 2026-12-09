@@ -1,0 +1,11 @@
+required_columns: PASS
+missing_values: PASS
+duplicate_ids: PASS
+business_rules: PASS
+reconciliation: PASS
+Records: 8 input / 8 accepted / 0 rejected
+order_count: expected 8, actual 8
+completed_count: expected 6, actual 6
+completed_amount_usd: expected 555.50, actual 555.50
+Result: PASS — validated CSV created
+Reports: reports/run-<unique-id>
